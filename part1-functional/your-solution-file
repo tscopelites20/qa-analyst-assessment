@@ -1,0 +1,50 @@
+// Purpose:
+//   Implements a pure function that removes duplicate values from an array
+//   while preserving the order of first occurrences.
+//
+// Description:
+//   This solution demonstrates two key ideas:
+//     1. How to track previously seen values using a Set
+//     2. How to build a new array without mutating the original input
+//
+//   This function is intentionally written in a clear, readable way to show
+//   understanding of both JavaScript fundamentals and problem solving logic.
+//
+// Characteristics:
+//   - Pure function (no side effects, no mutation of input)
+//   - Predictable output for the same input
+//  
+//
+// Author:
+//   Trevor Scopelites
+//
+// Date:
+//   March 31, 2026
+// 
+
+// A version of removeDuplicates that uses a simple for loop
+function removeDuplicates(arr) {
+
+  // Create a new array to store the final result
+  const result = [];
+
+  // Create a Set to keep track of which values we've already added
+  const seen = new Set();
+
+  // Loop through every item in the input array
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i]; // Get the current value
+
+    // If we haven't seen this value before, it's safe to keep it
+    if (!seen.has(item)) {
+      result.push(item); // Add it to the result array
+      seen.add(item);    // Mark it as seen so we don't add it again
+    }
+    // If we Have seen it, we skip it and move on
+  }
+
+  // Return the new array that contains only the first occurrences
+  return result;
+}
+
+module.exports = removeDuplicates;
